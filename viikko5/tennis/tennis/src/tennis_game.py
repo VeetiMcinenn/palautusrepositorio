@@ -1,20 +1,15 @@
-POINT_NAMES = ["Love", "Fifteen", "Thirty", "Forty"]
-DEUCE_POINTS = 3
-ADVANTAGE_START_POINTS = 4
-
-
 class TennisGame:
     def __init__(self, player1_name, player2_name):
         self.player1_name = player1_name
         self.player2_name = player2_name
-        self.player1_points = 0
-        self.player2_points = 0
+        self.m_score1 = 0
+        self.m_score2 = 0
 
     def won_point(self, player_name):
         if player_name == "player1":
-            self.player1_points += 1
+            self.m_score1 = self.m_score1 + 1
         else:
-            self.player2_points += 1
+            self.m_score2 = self.m_score2 + 1
 
     def get_score(self):
         if self.player1_points == self.player2_points:
