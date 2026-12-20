@@ -5,7 +5,8 @@
 
 {% if virhe %}<p class="virhe" id="virhe">Virheellinen siirto, valitse kivi, paperi tai sakset.</p>{% endif %}
 
-{% if viimeisin %}
+{% if historia %}
+{% set viimeisin = historia[-1] %}
 <p id="viimeisin">Ensimmäinen pelaaja: {{ siirrot[viimeisin[0]] }}, toinen pelaaja: {{ siirrot[viimeisin[1]] }}</p>
 {% endif %}
 
@@ -32,6 +33,14 @@
   {% endif %}
   <button type="submit" id="pelaa">Pelaa</button>
 </form>
+{% endif %}
+{% if historia %}
+<h3>Kierroshistoria</h3>
+<ol id="historia">
+  {% for eka, toka in historia %}
+  <li>{{ siirrot[eka] }} – {{ siirrot[toka] }}</li>
+  {% endfor %}
+</ol>
 {% endif %}
 <form action="/lopeta" method="post"><button type="submit" id="lopeta">Lopeta peli</button></form>
 {% endblock %}

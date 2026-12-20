@@ -40,7 +40,7 @@ def uusi_peli():
     pelit.pop(vanha_id, None)
 
     peli_id = str(uuid.uuid4())
-    pelit[peli_id] = {"peli": peli, "tyyppi": tyyppi, "viimeisin": None}
+    pelit[peli_id] = {"peli": peli, "tyyppi": tyyppi, "historia": []}
     session["peli_id"] = peli_id
 
     return redirect(url_for("pelinakyma"))
@@ -56,7 +56,7 @@ def pelinakyma():
         "peli.html",
         peli=tila["peli"],
         moodi=PELIMOODIT[tila["tyyppi"]],
-        viimeisin=tila["viimeisin"],
+        historia=tila["historia"],
         siirrot=SIIRROT,
         virhe=request.args.get("virhe"),
     )
@@ -76,7 +76,7 @@ def siirto():
     if tokan_siirto is None:
         return redirect(url_for("pelinakyma", virhe="1"))
 
-    tila["viimeisin"] = (ekan, tokan_siirto)
+    tila["historia"].append((ekan, tokan_siirto))
     return redirect(url_for("pelinakyma"))
 
 

@@ -54,6 +54,13 @@ Game Ends When A Player Reaches Five Wins
     Get Text  id=voittaja  contains  ensimmäinen
     Get Element Count  id=pelaa  ==  0
 
+Round History Lists All Rounds
+    Start Game  a
+    Play Human Move  k  s
+    Play Human Move  p  p
+    Get Element Count  css=#historia li  ==  2
+    Get Text  css=#historia li >> nth=1  ==  Paperi – Paperi
+
 Quitting Returns To Front Page
     Start Game  b
     Click  id=lopeta
