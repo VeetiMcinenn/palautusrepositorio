@@ -1,7 +1,8 @@
 
 # Luokka pitää kirjaa ensimmäisen ja toisen pelaajan pisteistä sekä tasapelien määrästä.
 class Tuomari:
-    VOITTOON_TARVITTAVAT = 5
+    VOITTOON_TARVITTAVAT = 3
+    VAADITTU_JOHTO = 2
 
     def __init__(self):
         self.ekan_pisteet = 0
@@ -17,7 +18,10 @@ class Tuomari:
             self.tokan_pisteet = self.tokan_pisteet + 1
 
     def peli_paattynyt(self):
-        return max(self.ekan_pisteet, self.tokan_pisteet) >= self.VOITTOON_TARVITTAVAT
+        johtajan_pisteet = max(self.ekan_pisteet, self.tokan_pisteet)
+        johto = abs(self.ekan_pisteet - self.tokan_pisteet)
+
+        return johtajan_pisteet >= self.VOITTOON_TARVITTAVAT and johto >= self.VAADITTU_JOHTO
 
     def voittaja(self):
         """Palauttaa 1 tai 2, jos peli on päättynyt, muuten None."""

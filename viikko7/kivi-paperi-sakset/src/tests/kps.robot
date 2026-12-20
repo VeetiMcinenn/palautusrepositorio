@@ -43,14 +43,50 @@ Improved AI Game Can Be Played
     Get Text  id=viimeisin  ==  Ensimmäinen pelaaja: Paperi, toinen pelaaja: Kivi
     Score Should Be  1  0
 
-Game Ends When A Player Reaches Five Wins
+Game Ends With Three Wins And Two Win Lead
     Start Game  a
-    FOR  ${i}  IN RANGE  4
+    FOR  ${i}  IN RANGE  2
         Play Human Move  k  s
     END
     Get Element Count  id=voittaja  ==  0
     Play Human Move  k  s
-    Score Should Be  5  0
+    Score Should Be  3  0
+    Get Text  id=voittaja  contains  ensimmäinen
+    Get Element Count  id=pelaa  ==  0
+
+Three Wins Without Two Win Lead Does Not End Game
+    Start Game  a
+    Play Human Move  k  s
+    Play Human Move  k  s
+    Play Human Move  k  p
+    Play Human Move  k  p
+    Play Human Move  k  s
+    Score Should Be  3  2
+    Get Element Count  id=voittaja  ==  0
+    Play Human Move  s  k
+    Play Human Move  s  k
+    Score Should Be  3  4
+    Get Element Count  id=voittaja  ==  0
+    Play Human Move  s  k
+    Score Should Be  3  5
+    Get Text  id=voittaja  contains  toinen
+
+Ties Do Not Affect Ending
+    Start Game  a
+    Play Human Move  k  s
+    Play Human Move  k  s
+    FOR  ${i}  IN RANGE  3
+        Play Human Move  p  p
+    END
+    Get Element Count  id=voittaja  ==  0
+    Ties Should Be  3
+
+Game Against AI Ends And Moves Are Blocked
+    Start Game  b
+    FOR  ${move}  IN  s  k  p
+        Play Human Move  ${move}
+    END
+    Score Should Be  3  0
     Get Text  id=voittaja  contains  ensimmäinen
     Get Element Count  id=pelaa  ==  0
 
