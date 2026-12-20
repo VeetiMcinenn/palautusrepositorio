@@ -15,8 +15,17 @@ SIIRROT = {"k": "Kivi", "p": "Paperi", "s": "Sakset"}
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(32)
 
-# pelit pidetään palvelimen muistissa, sessioon tallennetaan vain pelin tunniste
+# pelit pidetään palvelimen muistissa, sessioon tallennetaan vain pelin tunniste.
+# Pelien määrä on rajattu, jotta muisti ei kasva rajatta (katselmoinnin löydös).
+MAKSIMI_PELIT = 1000
 pelit = {}
+
+
+def tallenna_peli(peli_id, tila):
+    while len(pelit) >= MAKSIMI_PELIT:
+        # dict säilyttää lisäysjärjestyksen, joten poistetaan vanhin peli
+        pelit.pop(next(iter(pelit)))
+    pelit[peli_id] = tila
 
 
 def nykyinen_peli():
@@ -40,7 +49,7 @@ def uusi_peli():
     pelit.pop(vanha_id, None)
 
     peli_id = str(uuid.uuid4())
-    pelit[peli_id] = {"peli": peli, "tyyppi": tyyppi, "historia": []}
+    tallenna_peli(peli_id, {"peli": peli, "tyyppi": tyyppi, "historia": []})
     session["peli_id"] = peli_id
 
     return redirect(url_for("pelinakyma"))
