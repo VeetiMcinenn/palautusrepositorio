@@ -5,6 +5,7 @@ class KPSTekoaly(KiviPaperiSakset):
     """Yksinpeli, jossa toinen pelaaja on annettu tekoäly."""
 
     def __init__(self, tekoaly):
+        super().__init__()
         self._tekoaly = tekoaly
 
     def _toisen_siirto(self, ensimmaisen_siirto):
