@@ -12,6 +12,9 @@
 <p id="tilanne">Pelitilanne: {{ peli.tuomari.ekan_pisteet }} - {{ peli.tuomari.tokan_pisteet }}</p>
 <p id="tasapelit">Tasapelit: {{ peli.tuomari.tasapelit }}</p>
 
+{% if peli.tuomari.peli_paattynyt() %}
+<p id="voittaja">Peli päättyi! Voittaja: {{ "ensimmäinen" if peli.tuomari.voittaja() == 1 else "toinen" }} pelaaja</p>
+{% else %}
 <form action="/siirto" method="post">
   <fieldset>
     <legend>Ensimmäisen pelaajan siirto</legend>
@@ -29,5 +32,6 @@
   {% endif %}
   <button type="submit" id="pelaa">Pelaa</button>
 </form>
+{% endif %}
 <form action="/lopeta" method="post"><button type="submit" id="lopeta">Lopeta peli</button></form>
 {% endblock %}

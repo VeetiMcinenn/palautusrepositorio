@@ -43,6 +43,17 @@ Improved AI Game Can Be Played
     Get Text  id=viimeisin  ==  Ensimmäinen pelaaja: Paperi, toinen pelaaja: Kivi
     Score Should Be  1  0
 
+Game Ends When A Player Reaches Five Wins
+    Start Game  a
+    FOR  ${i}  IN RANGE  4
+        Play Human Move  k  s
+    END
+    Get Element Count  id=voittaja  ==  0
+    Play Human Move  k  s
+    Score Should Be  5  0
+    Get Text  id=voittaja  contains  ensimmäinen
+    Get Element Count  id=pelaa  ==  0
+
 Quitting Returns To Front Page
     Start Game  b
     Click  id=lopeta
