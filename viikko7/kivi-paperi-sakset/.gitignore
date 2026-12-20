@@ -18,7 +18,8 @@ report.html
 selenium-screenshot-*.png
 
 # Editorit ja käyttöjärjestelmä
-.vscode
+.vscode/*
+!.vscode/mcp.json
 .DS_Store
 
 robot-results/
