@@ -1,0 +1,15 @@
+{
+  "servers": {
+    "nhl": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${workspaceFolder}",
+        "python",
+        "src/mcp_server.py"
+      ]
+    }
+  }
+}
