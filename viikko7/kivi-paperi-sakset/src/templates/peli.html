@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Peli – {{ moodi }}{% endblock %}
+{% block content %}
+<h2 id="moodi">{{ moodi }}</h2>
+
+{% if virhe %}<p class="virhe" id="virhe">Virheellinen siirto, valitse kivi, paperi tai sakset.</p>{% endif %}
+
+{% if historia %}
+{% set viimeisin = historia[-1] %}
+<p id="viimeisin">Ensimmäinen pelaaja: {{ siirrot[viimeisin[0]] }}, toinen pelaaja: {{ siirrot[viimeisin[1]] }}</p>
+{% endif %}
+
+<p id="tilanne">Pelitilanne: {{ peli.tuomari.ekan_pisteet }} - {{ peli.tuomari.tokan_pisteet }}</p>
+<p id="tasapelit">Tasapelit: {{ peli.tuomari.tasapelit }}</p>
+
+{% if peli.tuomari.peli_paattynyt() %}
+<p id="voittaja">Peli päättyi! Voittaja: {{ "ensimmäinen" if peli.tuomari.voittaja() == 1 else "toinen" }} pelaaja</p>
+{% else %}
+<form action="/siirto" method="post">
+  <fieldset>
+    <legend>Ensimmäisen pelaajan siirto</legend>
+    {% for avain, nimi in siirrot.items() %}
+    <label><input type="radio" name="ekan_siirto" value="{{ avain }}" id="eka-{{ avain }}"> {{ nimi }}</label>
+    {% endfor %}
+  </fieldset>
+  {% if peli.kaksinpeli %}
+  <fieldset>
+    <legend>Toisen pelaajan siirto</legend>
+    {% for avain, nimi in siirrot.items() %}
+    <label><input type="radio" name="tokan_siirto" value="{{ avain }}" id="toka-{{ avain }}"> {{ nimi }}</label>
+    {% endfor %}
+  </fieldset>
+  {% endif %}
+  <button type="submit" id="pelaa">Pelaa</button>
+</form>
+{% endif %}
+{% if historia %}
+<h3>Kierroshistoria</h3>
+<ol id="historia">
+  {% for eka, toka in historia %}
+  <li>{{ siirrot[eka] }} – {{ siirrot[toka] }}</li>
+  {% endfor %}
+</ol>
+{% endif %}
+<form action="/lopeta" method="post"><button type="submit" id="lopeta">Lopeta peli</button></form>
+{% endblock %}

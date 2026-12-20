@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Valitse pelimoodi</h2>
+<form action="/uusi" method="post">
+  {% for avain, nimi in pelimoodit.items() %}
+  <button type="submit" name="tyyppi" value="{{ avain }}" id="moodi-{{ avain }}">{{ nimi }}</button>
+  {% endfor %}
+</form>
+{% endblock %}
